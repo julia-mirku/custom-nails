@@ -49,17 +49,6 @@ section{position:relative;scroll-margin-top:70px}
 .btn-soft{background:var(--paper);border:1.5px solid var(--line)}
 @media (hover:none){.btn:active{transform:scale(.97)}}
 
-/* ===== Regel 22: Hinweis «Entwurf» über der Kopfzeile – verschwindet beim ersten Scrollen ===== */
-.entwurf-band{position:fixed;inset:0 0 auto;z-index:49;padding:7px 16px;text-align:center;font:500 13px/1.45 "Manrope",system-ui,sans-serif;letter-spacing:.01em;color:#5B4A36;background:linear-gradient(90deg,#F3E7CF,#FBF6EC 50%,#F3E7CF);border-bottom:1px solid rgba(184,138,60,.28);transition:transform .55s var(--ease),opacity .45s;animation:bandIn .7s .2s var(--ease) backwards}
-.entwurf-band b{font-weight:600;color:#8A6428}
-.entwurf-band i{display:inline-block;width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,#D8B66E,#B88A3C);margin:0 9px 2px;vertical-align:middle}
-@keyframes bandIn{from{opacity:0}to{opacity:1}}
-html.nb .top{transform:translateY(var(--nb,34px));transition:background .3s,box-shadow .3s,transform .55s var(--ease)}
-html.nb-off .entwurf-band{transform:translateY(-100%);opacity:0;pointer-events:none}
-html.nb-off .top{transform:none}
-@media (max-width:900px),(max-height:520px) and (orientation:landscape){html.nb body{padding-top:var(--nb,34px)}}
-@media (min-width:901px) and (min-height:521px){html.nb .hero{padding-top:max(clamp(86px,13svh,120px),calc(var(--nb,34px) + 90px))}}
-@media (max-width:620px){.entwurf-band{font-size:12.5px;padding:6px 14px}.entwurf-band i{margin:0 6px 2px}}
 /* ===== Header ===== */
 .top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
 .top.scrolled{background:rgba(251,248,244,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
@@ -501,7 +490,7 @@ body{background:radial-gradient(1200px 700px at 85% 0%,#F3E4DE 0,transparent 60%
 /* Julia 22.11: beim Darüberfahren nicht gelb – Rosé-Kupfer wie die Seite */
 .set-live .seg button:not(.on):not(:disabled):hover{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(207,138,124,.22);background:#FFF6F3}
 </style>
-</head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -577,7 +566,7 @@ body{background:radial-gradient(1200px 700px at 85% 0%,#F3E4DE 0,transparent 60%
 </main>
 
 <footer class="foot cn-foot">
-  <div class="wrap"><div>Custom Nails · Beispielbilder im Konfigurator sind Symbolbilder.</div></div>
+  <div class="wrap"><div>Custom Nails · Beispielbilder im Konfigurator sind Symbolbilder.</div><div class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div></div>
 </footer>
 
 
@@ -598,9 +587,6 @@ setTimeout(()=>{document.body.classList.add('ready')},300);
 const top=$('#top');
 const onScroll=()=>top.classList.toggle('scrolled',scrollY>20);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-/* Regel 22: Entwurf-Hinweis – Höhe messen, beim ersten Scrollen weich weg, kommt nicht wieder */
-(()=>{const band=$('#entwurfBand'),h=document.documentElement;if(!band)return;const setH=()=>{if(!h.classList.contains('nb-off'))h.style.setProperty('--nb',band.offsetHeight+'px')};h.classList.add('nb');setH();addEventListener('resize',setH);
-  const off=()=>{if(scrollY>8){h.classList.add('nb-off');removeEventListener('scroll',off)}};addEventListener('scroll',off,{passive:true});off()})();
 
 /* reveal: einmal, Interaktion danach */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
