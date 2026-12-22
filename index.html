@@ -481,7 +481,11 @@ body{background:radial-gradient(1200px 700px at 85% 0%,#F3E4DE 0,transparent 60%
 .seg button>span{display:none}
 .result{min-height:0}
 @media (max-height:820px) and (min-width:901px){#atelier .ctrl{margin-bottom:5px!important}#atelier .ctrl h3{margin-bottom:4px!important}#atelier .seg button:not(#segCol button){padding:6px 12px!important;font-size:13.5px!important}#atelier .result{padding-block:10px!important}#atelier{padding-top:calc(62px + 14px)!important}}
-.cn-foot{padding:22px 0 28px;font-size:13px;color:var(--ink-2);text-align:center}
+.cn-foot{padding:14px 0;font-size:13px;line-height:1.5;color:var(--ink-2);text-align:center}
+.cn-foot .wrap{gap:4px 24px}
+@media (max-width:899px){.cn-foot .wrap{justify-content:center}.cn-foot .wrap>div{text-wrap:balance}}
+@media (max-width:640px){.cn-foot{padding:9px 0;text-align:left}.cn-foot .wrap{justify-content:flex-start;padding-right:100px;row-gap:2px}.cn-foot .jr-fuss{line-height:24px}.cn-foot .jr-fuss a{padding-block:3px}}
+@media (max-width:519px){.cn-foot .cn-sep{display:none}.cn-foot .jr-fuss .cn-sep+a{display:table;padding-block:0}}
 
 /* ===== Custom Nails 24.11: Steine, Hinweis, Hautton-Abstand ===== */
 .stones{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -577,7 +581,7 @@ body{background:radial-gradient(1200px 700px at 85% 0%,#F3E4DE 0,transparent 60%
 </main>
 
 <footer class="foot cn-foot">
-  <div class="wrap"><div>Custom Nails · Beispielbilder im Konfigurator sind Symbolbilder.</div><div class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div></div>
+  <div class="wrap"><div>Custom Nails · Beispielbilder im Konfigurator sind Symbolbilder.</div><div class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="cn-sep"> · </span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div></div>
 </footer>
 
 
